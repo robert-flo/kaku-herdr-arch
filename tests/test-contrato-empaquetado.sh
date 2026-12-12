@@ -38,12 +38,16 @@ require_entry "usr/share/kaku-herdr/src/herdr-inbox/scripts/update.sh"
 require_entry "usr/share/kaku-herdr/src/herdr-mentions/mod/mentions/main.js"
 require_entry "usr/share/kaku-herdr/src/herdr-chats/mod/chats/main.js"
 require_entry "usr/share/kaku-herdr/src/herdr-pilot/mod/pilot/main.js"
-require_entry "usr/lib/systemd/user/kaku-herdr-sync.path"
 require_entry "usr/lib/systemd/user/kaku-herdr-sync.service"
 require_entry "usr/lib/systemd/user/kaku-herdr-bootstrap.path"
 require_entry "usr/lib/systemd/user/kaku-herdr-bootstrap.service"
-require_entry "usr/lib/systemd/user/default.target.wants/kaku-herdr-sync.path"
+require_entry "usr/lib/systemd/user/default.target.wants/kaku-herdr-sync.service"
 require_entry "usr/lib/systemd/user/default.target.wants/kaku-herdr-bootstrap.path"
+if grep -Fxq "usr/lib/systemd/user/kaku-herdr-sync.path" <<< "$CONTENTS"; then
+  echo "  ✗ no debe empaquetar kaku-herdr-sync.path (race mid-pacman)" >&2
+  exit 1
+fi
+echo "  ✓ sin kaku-herdr-sync.path (sincronización race-free en PostTransaction)"
 require_entry "usr/share/libalpm/hooks/95-kaku-herdr-activate.hook"
 require_entry "usr/lib/kaku-herdr/activate-user-sessions"
 require_entry "usr/share/licenses/kaku-herdr/LICENSE"
