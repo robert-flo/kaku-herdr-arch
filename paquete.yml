@@ -1,0 +1,5 @@
+# Config del hijo -arch (convención pj-template-arch).
+pkgname: "kaku-herdr"
+fuente: "kaku-app/kaku-herdr"
+canal: "stable"
+template_ref: "0ed5a65056810a366a479e151d3e54ca8c0239ce"

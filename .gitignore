@@ -1,0 +1,10 @@
+/.pa/
+
+# Artefactos de build de Arch
+src/
+pkg/
+*.pkg.tar.zst
+*.pkg.tar.xz
+*.tar.gz
+*.tar.bz2
+*.part
