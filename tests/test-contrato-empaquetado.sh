@@ -19,7 +19,13 @@ require_entry() {
 
 echo "== Verificando contrato de $PKG_FILE =="
 require_entry "usr/bin/kaku-herdr-apply"
-require_entry "usr/bin/hc"
+require_entry "usr/share/kaku-herdr/src/herdr-chats/bin/hc"
+require_entry "usr/share/kaku-herdr/src/herdr-chats/bin/log-hc.mjs"
+if grep -Fxq "usr/bin/hc" <<< "$CONTENTS"; then
+  echo "  ✗ no debe empaquetar usr/bin/hc (colisiona con herdr-core)" >&2
+  exit 1
+fi
+echo "  ✓ sin colisión con usr/bin/hc (herdr-core)"
 require_entry "usr/share/kaku-herdr/version"
 require_entry "usr/share/kaku-herdr/mods.lock.json"
 require_entry "usr/share/kaku-herdr/config/keys.personal.json"
