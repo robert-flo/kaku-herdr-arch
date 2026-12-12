@@ -19,8 +19,10 @@ require_entry() {
 
 echo "== Verificando contrato de $PKG_FILE =="
 require_entry "usr/bin/kaku-herdr-apply"
+require_entry "usr/bin/kaku-herdr-bot"
 require_entry "usr/share/kaku-herdr/src/herdr-chats/bin/hc"
 require_entry "usr/share/kaku-herdr/src/herdr-chats/bin/log-hc.mjs"
+require_entry "usr/share/kaku-herdr/src/herdr-chats/bin/log-grokbot.mjs"
 if grep -Fxq "usr/bin/hc" <<< "$CONTENTS"; then
   echo "  ✗ no debe empaquetar usr/bin/hc (colisiona con herdr-core)" >&2
   exit 1

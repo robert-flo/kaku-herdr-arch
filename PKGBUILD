@@ -1,7 +1,7 @@
 # Maintainer: Roberto Flores <25asab015@ujmd.edu.sv>
 
 pkgname=kaku-herdr
-pkgver=0.3.3
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Suite Kaku para Herdr App: mods pinneados, shims Linux, atajos y aplicador SSoT'
 arch=('any')
@@ -30,7 +30,7 @@ source=(
   "herdr-chats-${_chats_rev}.tar.gz::https://github.com/kaku-app/herdr-chats/archive/${_chats_rev}.tar.gz"
   "herdr-pilot-${_pilot_rev}.tar.gz::https://github.com/kaku-app/herdr-pilot/archive/${_pilot_rev}.tar.gz"
 )
-sha256sums=('e4710f23f082bd8dfd13facaab6f35fcf86ebb690b963c96531f6d92477c0f3c'
+sha256sums=('2ed2481cfcbf3c82bc7435bd01dd6a7c4acd3a6698dbc5619549789351d300ee'
             '5a4b8731dcffbaabef8c0952fb202a9385b4b6af5feed996c6f05a55b8a1b848'
             'b1bfe7e2c56c4c01316e9eb5c0d9cdc8f14cc903d7c315be55175c20abbe7139'
             'fad2b54cab71a87a2de4788a099b3c60cc03be47fd46f0b73eab4e7fc7aaf210'
