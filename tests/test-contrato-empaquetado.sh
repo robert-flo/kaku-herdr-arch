@@ -46,4 +46,13 @@ if grep -Eq '^\.?/?home/' <<< "$CONTENTS"; then
   exit 1
 fi
 echo "  ✓ sin archivos en /home"
+
+# Verificar permisos world-readable en usr/share/kaku-herdr (sin r para other falla como usuario normal)
+BAD_PERMS="$(tar -tvf "$PKG_FILE" | awk '$6 ~ /^usr\/share\/kaku-herdr\// && substr($1, 8, 1) != "r" { print $1, $6 }')"
+if [ -n "$BAD_PERMS" ]; then
+  echo "  ✗ archivos/dirs sin permiso de lectura para other:" >&2
+  printf '%s\n' "$BAD_PERMS" | head -n 10 >&2
+  exit 1
+fi
+echo "  ✓ todos los archivos en usr/share/kaku-herdr/ son world-readable"
 echo "Contrato OK."
